@@ -1,1 +1,1 @@
-export { default } from '../panchkarma/page';
+export { default } from '@/app/[locale]/(public)/panchkarma/page';

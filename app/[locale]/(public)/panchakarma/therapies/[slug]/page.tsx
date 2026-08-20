@@ -1,1 +1,1 @@
-export { default } from '../../../../panchkarma/therapies/[slug]/page';
+export { default } from '@/app/[locale]/(public)/panchkarma/therapies/[slug]/page';
