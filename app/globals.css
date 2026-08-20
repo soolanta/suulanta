@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-ivory-50 text-charcoal-800 font-sans antialiased; }
+  h1,h2,h3,h4,h5,h6 { @apply font-serif text-forest-900; }
+  a,button,input,select,textarea { @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700 focus-visible:ring-offset-2; }
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #fdfbf7; }
+::-webkit-scrollbar-thumb { background: #b8ccbe; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #7a9e85; }

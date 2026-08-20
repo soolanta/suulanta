@@ -1,0 +1,213 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  PATIENT
+  ADMIN
+  STAFF
+}
+
+enum BookingStatus {
+  NEW
+  CONTACTED
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+enum ConsultationMode {
+  CLINIC_VISIT
+  PHONE_CONSULTATION
+  VIDEO_CONSULTATION
+}
+
+enum OrderStatus {
+  PENDING
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  passwordHash  String
+  role          Role      @default(PATIENT)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  orders        Order[]
+}
+
+model Booking {
+  id               String           @id @default(cuid())
+  fullName         String
+  age              Int
+  gender           String
+  phone            String
+  email            String
+  mainConcern      String
+  consultationMode ConsultationMode @default(CLINIC_VISIT)
+  preferredDate    DateTime
+  preferredTime    String
+  additionalInfo   String?
+  status           BookingStatus    @default(NEW)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+}
+
+model ContactEnquiry {
+  id            String   @id @default(cuid())
+  name          String
+  phone         String
+  email         String
+  concern       String
+  preferredDate DateTime?
+  preferredTime String?
+  message       String
+  isResolved    Boolean  @default(false)
+  createdAt     DateTime @default(now())
+}
+
+model Condition {
+  id              String         @id @default(cuid())
+  slug            String         @unique
+  title           String
+  category        String
+  shortDesc       String
+  symptoms        String[]
+  ayurvedicView   String
+  treatmentPlan   String
+  urgentNotice    String?
+  metaTitle       String
+  metaDescription String
+  therapies       Therapy[]      @relation("ConditionTherapies")
+  products        Product[]      @relation("ConditionProducts")
+  blogs           Blog[]         @relation("ConditionBlogs")
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+}
+
+model Therapy {
+  id              String      @id @default(cuid())
+  slug            String      @unique
+  name            String
+  sanskritName    String?
+  shortDesc       String
+  howItWorks      String
+  durationMinutes Int
+  benefits        String[]
+  contraindications String[]
+  aftercare       String
+  metaTitle       String
+  metaDescription String
+  conditions      Condition[] @relation("ConditionTherapies")
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+model Product {
+  id              String      @id @default(cuid())
+  slug            String      @unique
+  name            String
+  shortDesc       String
+  description     String
+  price           Float
+  mrp             Float
+  sku             String      @unique
+  stock           Int         @default(0)
+  images          String[]
+  ingredients     String[]
+  suggestedUsage  String
+  precautions     String
+  isPublished     Boolean     @default(true)
+  metaTitle       String
+  metaDescription String
+  conditions      Condition[] @relation("ConditionProducts")
+  orderItems      OrderItem[]
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+model Order {
+  id          String      @id @default(cuid())
+  orderNumber String      @unique
+  userId      String?
+  user        User?       @relation(fields: [userId], references: [id])
+  fullName    String
+  phone       String
+  email       String
+  address     String
+  city        String
+  state       String
+  pincode     String
+  totalAmount Float
+  status      OrderStatus @default(PENDING)
+  items       OrderItem[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  quantity  Int
+  price     Float
+}
+
+model Blog {
+  id              String      @id @default(cuid())
+  slug            String      @unique
+  title           String
+  category        String
+  author          String      @default("Vaidya Vaibhav Sharma")
+  featuredImage   String
+  summary         String
+  content         String
+  isPublished     Boolean     @default(true)
+  metaTitle       String
+  metaDescription String
+  conditions      Condition[] @relation("ConditionBlogs")
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+model Testimonial {
+  id          String   @id @default(cuid())
+  patientInit String
+  location    String?
+  condition   String
+  rating      Int      @default(5)
+  review      String
+  isVerified  Boolean  @default(true)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model Faq {
+  id          String   @id @default(cuid())
+  question    String
+  answer      String
+  category    String   @default("General")
+  order       Int      @default(0)
+  isPublished Boolean  @default(true)
+}
+
+model SiteSetting {
+  id            String   @id @default("default")
+  clinicPhone   String   @default("7838334096")
+  clinicEmail   String   @default("info@suulanta.com")
+  clinicAddress String   @default("Surendra Nagar, Aligarh, Uttar Pradesh, India")
+  whatsappNo    String   @default("7838334096")
+  updatedAt     DateTime @updatedAt
+}

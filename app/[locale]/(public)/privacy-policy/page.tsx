@@ -1,0 +1,2 @@
+import { PageShell } from '@/components/ui/PageShell';
+export default function PrivacyPage(){return <PageShell eyebrow="Privacy" title="Privacy Policy"><div className="prose prose-slate max-w-none"><p>This development version provides a placeholder privacy policy. Before collecting real patient or customer information, the clinic should replace this page with a legally reviewed policy describing collection, use, retention, sharing, security and user rights.</p></div></PageShell>}
