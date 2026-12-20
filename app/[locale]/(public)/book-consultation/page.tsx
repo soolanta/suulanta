@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Calendar, Clock, User, Phone, Mail, ShieldAlert, CheckCircle } from 'lucide-react';
+import { Calendar, Clock, User, Phone, Mail, ShieldAlert, CheckCircle, Loader2 } from 'lucide-react';
 import { generateWhatsAppLink } from '@/lib/whatsapp';
 
 export default function BookConsultationPage() {
@@ -65,7 +65,7 @@ Preferred Time: ${formData.preferredTime}`;
         </div>
 
         {submitted ? (
-          <div className="bg-white p-8 rounded-2xl border border-ivory-200 shadow-clinic text-center space-y-6">
+          <div className="animate-fade-in-up bg-white p-8 rounded-2xl border border-ivory-200 shadow-clinic text-center space-y-6">
             <div className="w-16 h-16 bg-sage-100 rounded-full flex items-center justify-center mx-auto text-forest-900">
               <CheckCircle className="w-10 h-10" />
             </div>
@@ -80,7 +80,7 @@ Preferred Time: ${formData.preferredTime}`;
                 href={generateWhatsAppLink('7838334096', whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center space-x-2 bg-forest-900 text-ivory-50 px-6 py-3 rounded-md text-sm font-medium hover:bg-forest-800"
+                className="btn-primary space-x-2 px-6 py-3 text-sm"
               >
                 <span>Instant Confirmation via WhatsApp</span>
               </a>
@@ -161,10 +161,10 @@ Preferred Time: ${formData.preferredTime}`;
                       key={mode.id}
                       type="button"
                       onClick={() => setFormData({ ...formData, consultationMode: mode.id })}
-                      className={`py-3 px-3 rounded-md text-xs font-medium border text-center transition-all ${
+                      className={`py-3 px-3 rounded-md text-xs font-medium border text-center transition-all duration-200 active:scale-[0.98] ${
                         formData.consultationMode === mode.id
-                          ? 'bg-forest-900 text-ivory-50 border-forest-900'
-                          : 'bg-white text-charcoal-800 border-ivory-200 hover:bg-sage-100'
+                          ? 'bg-forest-900 text-ivory-50 border-forest-900 shadow-sm'
+                          : 'bg-white text-charcoal-800 border-ivory-200 hover:bg-sage-100 hover:border-sage-300'
                       }`}
                     >
                       {mode.label}
@@ -228,9 +228,10 @@ Preferred Time: ${formData.preferredTime}`;
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-forest-900 text-ivory-50 py-3.5 rounded-md font-medium text-base hover:bg-forest-800 transition-all shadow-sm disabled:opacity-50"
+              className="btn-primary w-full gap-2 py-3.5 text-base disabled:opacity-60 disabled:pointer-events-none"
             >
-              {loading ? 'Submitting Request...' : 'Confirm Consultation Request'}
+              {loading && <Loader2 className="w-4 h-4 animate-spin" />}
+              <span>{loading ? 'Submitting Request...' : 'Confirm Consultation Request'}</span>
             </button>
           </form>
         )}

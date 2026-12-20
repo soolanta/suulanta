@@ -29,9 +29,15 @@ export function PageShell({
 export function CTA() {
   return (
     <div className="mt-10 rounded-2xl bg-forest-900 p-7 text-ivory-50 shadow-clinic sm:p-9">
-      <h2 className="font-serif text-2xl font-bold">Ready to discuss your care?</h2>
+      <h2 className="font-serif text-2xl font-bold text-ivory-50">Ready to discuss your care?</h2>
       <p className="mt-2 max-w-2xl text-sm text-ivory-50/75">Book a consultation so the Vaidya can determine whether an Ayurvedic or Panchakarma approach is appropriate for you.</p>
-      <Link href="/book-consultation" className="mt-5 inline-flex rounded-md bg-ivory-50 px-5 py-3 text-sm font-semibold text-forest-900 hover:bg-white">Book Consultation</Link>
+      <Link
+        href="/book-consultation"
+        className="group mt-5 inline-flex items-center gap-2 rounded-md bg-ivory-50 px-5 py-3 text-sm font-semibold text-forest-900 shadow-sm transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.98]"
+      >
+        <span>Book Consultation</span>
+        <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+      </Link>
     </div>
   );
 }

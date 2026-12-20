@@ -1,3 +1,62 @@
 import { PageShell } from '@/components/ui/PageShell';
-const faqs=[['What is Ayurveda?','Ayurveda is a traditional Indian system of health focused on individualized assessment, lifestyle, diet and traditional therapeutic approaches.'],['What is Panchakarma?','Panchakarma refers to a group of classical Ayurvedic procedures that require appropriate patient assessment and supervision.'],['Is Panchakarma suitable for everyone?','No. Suitability depends on the person, current health status and the specific procedure.'],['Do I need a consultation first?','Yes. A consultation helps determine whether a therapy is appropriate and what preparation or precautions are needed.'],['Can Ayurveda be used with modern medicines?','Sometimes, but this should be discussed with qualified healthcare professionals. Do not stop prescribed medicines without medical advice.'],['How long does Panchakarma take?','Duration varies by the individual plan and the procedures selected.'],['Can I buy products from SUULANTA?','The website has a demo product catalogue. Verified product information will be added before sales are enabled.'],['What happens after booking?','The clinic team can contact you to confirm the requested consultation details and availability.'],['What about pregnancy or elderly patients?','Additional assessment and caution may be required. The appropriate clinician should decide whether a therapy is suitable.'],['What if I have a serious or urgent condition?','Seek appropriate medical care. A website or consultation request should never delay emergency evaluation.']];
-export default function FAQPage(){return <PageShell eyebrow="FAQ" title="Frequently asked questions"><div className="space-y-4">{faqs.map(([q,a])=><details key={q} className="rounded-xl border border-ivory-200 bg-white p-5"><summary className="cursor-pointer font-semibold text-forest-900">{q}</summary><p className="mt-3 text-sm leading-7">{a}</p></details>)}</div></PageShell>}
+import { FaqAccordion, type FaqItem } from '@/components/ui/FaqAccordion';
+
+const faqs: FaqItem[] = [
+  {
+    question: 'What is Ayurveda?',
+    answer:
+      'Ayurveda is a traditional Indian system of health focused on individualized assessment, lifestyle, diet and traditional therapeutic approaches.',
+  },
+  {
+    question: 'What is Panchakarma?',
+    answer:
+      'Panchakarma refers to a group of classical Ayurvedic procedures that require appropriate patient assessment and supervision.',
+  },
+  {
+    question: 'Is Panchakarma suitable for everyone?',
+    answer:
+      'No. Suitability depends on the person, current health status and the specific procedure.',
+  },
+  {
+    question: 'Do I need a consultation first?',
+    answer:
+      'Yes. A consultation helps determine whether a therapy is appropriate and what preparation or precautions are needed.',
+  },
+  {
+    question: 'Can Ayurveda be used with modern medicines?',
+    answer:
+      'Sometimes, but this should be discussed with qualified healthcare professionals. Do not stop prescribed medicines without medical advice.',
+  },
+  {
+    question: 'How long does Panchakarma take?',
+    answer: 'Duration varies by the individual plan and the procedures selected.',
+  },
+  {
+    question: 'Can I buy products from SUULANTA?',
+    answer:
+      'The website has a demo product catalogue. Verified product information will be added before sales are enabled.',
+  },
+  {
+    question: 'What happens after booking?',
+    answer:
+      'The clinic team can contact you to confirm the requested consultation details and availability.',
+  },
+  {
+    question: 'What about pregnancy or elderly patients?',
+    answer:
+      'Additional assessment and caution may be required. The appropriate clinician should decide whether a therapy is suitable.',
+  },
+  {
+    question: 'What if I have a serious or urgent condition?',
+    answer:
+      'Seek appropriate medical care. A website or consultation request should never delay emergency evaluation.',
+  },
+];
+
+export default function FAQPage() {
+  return (
+    <PageShell eyebrow="FAQ" title="Frequently asked questions">
+      <FaqAccordion items={faqs} />
+    </PageShell>
+  );
+}

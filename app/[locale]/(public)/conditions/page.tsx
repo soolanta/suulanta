@@ -9,6 +9,6 @@ const conditions = [
 
 export default function ConditionsPage() {
   return <PageShell eyebrow="Health Concerns" title="Health concerns discussed through an Ayurvedic lens" description="These pages provide educational information about how individualized Ayurvedic care may be discussed. They are not claims that Ayurveda or Panchakarma cures a disease.">
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{conditions.map(([title,slug]) => <Link key={slug} href={`/conditions/${slug}`} className="rounded-2xl border border-ivory-200 bg-white p-6 hover:shadow-md"><h2 className="font-serif text-xl font-bold text-forest-900">{title}</h2><p className="mt-2 text-sm">Read the educational overview →</p></Link>)}</div>
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{conditions.map(([title,slug]) => <Link key={slug} href={`/conditions/${slug}`} className="group rounded-2xl border border-ivory-200 bg-white p-6 card-interactive"><h2 className="font-serif text-xl font-bold text-forest-900">{title}</h2><p className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-forest-700 group-hover:text-forest-900"><span>Read the educational overview</span><span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">→</span></p></Link>)}</div>
   </PageShell>;
 }
