@@ -24,14 +24,14 @@ export default function HomePage() {
             <div className="flex flex-col sm:flex-row gap-4 pt-2">
               <Link
                 href="/book-consultation"
-                className="inline-flex justify-center items-center space-x-2 bg-forest-900 text-ivory-50 px-7 py-3.5 rounded-md font-medium text-base hover:bg-forest-800 transition-all shadow-sm"
+                className="group btn-primary space-x-2 px-7 py-3.5 text-base"
               >
                 <span>Book Consultation</span>
-                <ArrowRight className="w-4 h-4 text-gold-400" />
+                <ArrowRight className="w-4 h-4 text-gold-400 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
               <Link
                 href="/panchakarma"
-                className="inline-flex justify-center items-center space-x-2 bg-white border border-sage-300 text-forest-900 px-7 py-3.5 rounded-md font-medium text-base hover:bg-sage-100 transition-all"
+                className="btn-secondary space-x-2 px-7 py-3.5 text-base"
               >
                 <span>Explore Panchakarma</span>
               </Link>
@@ -109,12 +109,12 @@ export default function HomePage() {
               { title: 'Skin & Dermatological Support', desc: 'Internal purification (Raktamokshana, Vamana) aimed at balancing systemic Pitta and blood-level toxins.', link: '/conditions/skin-disorders' },
               { title: 'Anorectal Support (Piles/Fissures)', desc: 'Non-surgical conservative management protocols utilizing specialized soothing local procedures and diet.', link: '/conditions/piles' },
             ].map((item, idx) => (
-              <div key={idx} className="bg-white p-6 rounded-xl border border-ivory-200 shadow-sm hover:shadow-hover transition-all space-y-3">
+              <div key={idx} className="group bg-white p-6 rounded-xl border border-ivory-200 shadow-sm card-interactive space-y-3">
                 <h3 className="font-serif text-xl font-bold text-forest-900">{item.title}</h3>
                 <p className="text-xs text-charcoal-800 leading-relaxed">{item.desc}</p>
-                <Link href={item.link} className="inline-flex items-center space-x-1 text-xs font-bold text-forest-900 hover:text-gold-500 pt-2">
+                <Link href={item.link} className="inline-flex items-center space-x-1.5 text-xs font-bold text-forest-900 hover:text-gold-500 pt-2 transition-colors duration-200">
                   <span>Read Clinical Overview</span>
-                  <ArrowRight className="w-3 h-3" />
+                  <ArrowRight className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
               </div>
             ))}
@@ -123,10 +123,10 @@ export default function HomePage() {
           <div className="mt-10 text-center">
             <Link
               href="/conditions"
-              className="inline-flex items-center space-x-2 bg-white border border-sage-300 text-forest-900 px-6 py-3 rounded-md text-sm font-medium hover:bg-sage-100"
+              className="group btn-secondary space-x-2 px-6 py-3 text-sm"
             >
               <span>View All Health Concerns</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
@@ -165,10 +165,10 @@ export default function HomePage() {
             <div className="pt-2">
               <Link
                 href="/doctor"
-                className="inline-flex items-center space-x-2 bg-forest-900 text-ivory-50 px-6 py-3 rounded-md text-sm font-medium hover:bg-forest-800 transition-all"
+                className="group btn-primary space-x-2 px-6 py-3 text-sm"
               >
                 <span>Read Full Biography & Background</span>
-                <ArrowRight className="w-4 h-4 text-gold-400" />
+                <ArrowRight className="w-4 h-4 text-gold-400 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </div>
           </div>
